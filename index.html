@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISKI VIP COMPLEX PANEL v5.0</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #030409;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'Share+Tech+Mono', monospace;
+        }
+
+        /* --- TEMA AKSES LOGIN: NEON MERAH --- */
+        .neon-bg-red {
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(239, 68, 68, 0.18) 0px, transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(185, 28, 28, 0.08) 0px, transparent 40%);
+        }
+
+        .neon-border-red {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.25), inset 0 0 15px rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.6);
+        }
+
+        .neon-text-red {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 20px rgba(220, 38, 38, 0.4);
+        }
+
+        .neon-btn-red {
+            background: linear-gradient(135deg, #991b1b, #ef4444);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .neon-btn-red:hover {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
+            transform: translateY(-2px);
+        }
+
+        /* --- TEMA USER DASHBOARD: BIRU MINIMALIS ELEGAN --- */
+        .glass-blue {
+            background: rgba(11, 22, 44, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+
+        /* --- TEMA OWNER DASHBOARD: CYBERNETIC GREEN COMMAND --- */
+        .cyber-green-bg {
+            background-color: #04080f;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(5, 150, 105, 0.08) 0px, transparent 50%);
+        }
+
+        .glass-emerald {
+            background: rgba(6, 15, 23, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.05);
+        }
+
+        .neon-text-emerald {
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+        }
+
+        /* Scanning overlay vector for owner command screen */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* Animations */
+        @keyframes orbit-radar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .radar-sweeper {
+            transform-origin: bottom right;
+            animation: orbit-radar 5s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030409;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 3px;
+        }
+
+        /* --- STYLE NAVIGATION DOCK (MENGACU PADA Screenshot_20260606_144329.jpg) --- */
+        .bottom-nav-dock {
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tombol Aktif Squircle Neon Merah/Biru seperti di gambar referensi */
+        .nav-btn-active-panel {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            color: #ffffff !important;
+        }
+
+        .nav-btn-active-owner {
+            background: linear-gradient(135deg, #b91c1c, #ef4444);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen relative flex flex-col justify-between">
+
+    <div class="scanlines"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="flex-grow w-full max-w-6xl mx-auto p-4 flex flex-col justify-center items-center relative z-10 pb-32">
+        
+        <!-- ================= STREAMING_CHUNK: Rendering Screen 1 - Login Gate ================= -->
+        <div id="screen-login" class="w-full max-w-md my-8 neon-bg-red flex flex-col justify-center items-center">
+            
+            <div class="w-full bg-black/90 border border-red-600/40 rounded-3xl p-8 backdrop-blur-md neon-border-red relative overflow-hidden text-center">
+                <div class="absolute -top-12 -right-12 w-32 h-32 bg-red-600/10 rounded-full blur-2xl"></div>
+                
+                <!-- Logo & Icon -->
+                <div class="w-20 h-20 rounded-2xl bg-red-950/40 border border-red-500/50 flex items-center justify-center text-red-500 text-3xl mx-auto mb-6 shadow-[0_0_20px_rgba(239,68,68,0.35)]">
+                    <i class="fa-solid fa-key animate-pulse"></i>
+                </div>
+
+                <h1 class="font-orbitron text-2xl font-black tracking-widest text-red-500 neon-text-red uppercase mb-1">
+                    RISKI VIP ACCESS
+                </h1>
+                <p class="text-[10px] text-red-400/80 uppercase tracking-widest font-mono mb-8">SECURE ENCRYPTED INTERFACE NODE</p>
+
+                <!-- Input Fields -->
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs font-semibold text-red-400 uppercase tracking-wider mb-2 ml-1">Username:</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-red-500/60">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="login-username" placeholder="Masukkan username..." class="w-full pl-10 pr-4 py-3 bg-red-950/20 border border-red-500/40 text-slate-100 placeholder-red-500/30 text-sm rounded-xl focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-500/20 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-red-400 uppercase tracking-wider mb-2 ml-1">Password:</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-red-500/60">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" id="login-password" placeholder="Masukkan password..." class="w-full pl-10 pr-4 py-3 bg-red-950/20 border border-red-500/40 text-slate-100 placeholder-red-500/30 text-sm rounded-xl focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-500/20 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button onclick="executeLoginGate()" class="w-full mt-8 py-3.5 rounded-xl font-orbitron font-bold text-white tracking-widest text-sm uppercase neon-btn-red">
+                    INITIALIZE SECURE LINK
+                </button>
+
+                <!-- Cloud Sync Details -->
+                <div class="mt-6 pt-4 border-t border-red-500/15 flex items-center justify-center gap-2 text-[10px] text-red-400/60 uppercase tracking-widest">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>Database: Firestore Secure Connected</span>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ================= STREAMING_CHUNK: Rendering Screen 2 - User VIP Panel (Biru Simpel) ================= -->
+        <div id="screen-user-dashboard" class="hidden w-full max-w-5xl my-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- SUB-PANEL KIRI: DAFTAR FITUR CHEAT (8 Col) -->
+            <div class="lg:col-span-8 glass-blue rounded-3xl p-6 flex flex-col justify-between relative shadow-xl">
+                
+                <div>
+                    <!-- Header Panel Utama -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-blue-500/20 pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 text-[9px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded uppercase tracking-widest">Sistem Aktif</span>
+                                <span class="px-2 py-0.5 text-[9px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded uppercase tracking-widest">Anti-Banned</span>
+                            </div>
+                            <h1 class="font-orbitron text-2xl font-bold text-blue-400 tracking-wider uppercase">RISKI VIP MENU</h1>
+                        </div>
+                        <div class="text-left sm:text-right mt-2 sm:mt-0">
+                            <span class="text-[10px] text-slate-400 block uppercase">PENGGUNA AKTIF:</span>
+                            <span id="display-user-role" class="text-sm font-semibold text-blue-300">Default-User</span>
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Menu Pengaturan Fitur (12 Fitur Simpel tapi Keren) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        
+                        <!-- Fitur 1 -->
+                        <div class="bg-slate-950/40 border border-blue-500/10 hover:border-blue-500/30 p-4 rounded-2xl flex justify-between items-center transition-all">
+                            <div>
+                                <h3 class="font-semibold text-xs text-slate-200 uppercase font-orbitron">AUTO HEADSHOT 99%</h3>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Prioritaskan bidikan kepala otomatis.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" onchange="playToggleSound(); emitFeatureLog('Auto Headshot 99%', this)">
+                                <div class="w-10 h-5 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 peer-checked:after:bg-blue-400 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-950/60 peer-checked:border peer-checked:border-blue-500/40"></div>
+                            </label>
+                        </div>
+
+                        <!-- Fitur 2 -->
+                        <div class="bg-slate-950/40 border border-blue-500/10 hover:border-blue-500/30 p-4 rounded-2xl flex justify-between items-center transition-all">
+                            <div>
+                                <h3 class="font-semibold text-xs text-slate-200 uppercase font-orbitron">AIMLOCK & AIMBOT</h3>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Kunci target bergerak otomatis.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" onchange="playToggleSound(); emitFeatureLog('Aimbot & Aimlock', this)">
+                                <div class="w-10 h-5 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 peer-checked:after:bg-blue-400 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-950/60 peer-checked:border peer-checked:border-blue-500/40"></div>
+                            </label>
+                        </div>
+
+                        <!-- Fitur 3 -->
+                        <div class="bg-slate-950/40 border border-blue-500/10 hover:border-blue-500/30 p-4 rounded-2xl flex justify-between items-center transition-all">
+                            <div>
+                                <h3 class="font-semibold text-xs text-slate-200 uppercase font-orbitron">ESP WALLHACK LINE</h3>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Garis penunjuk lokasi musuh di map.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" onchange="playToggleSound(); emitFeatureLog('ESP Wallhack', this)">
+                                <div class="w-10 h-5 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 peer-checked:after:bg-blue-400 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-950/60 peer-checked:border peer-checked:border-blue-500/40"></div>
+                            </label>
+                        </div>
+
+                        <!-- Fitur 4 -->
+                        <div class="bg-slate-950/40 border border-blue-500/10 hover:border-blue-500/30 p-4 rounded-2xl flex justify-between items-center transition-all">
+                            <div>
+                                <h3 class="font-semibold text-xs text-slate-200 uppercase font-orbitron">ANTENNA HAND 100M</h3>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Memasang garis antena tinggi ke langit.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" onchange="playToggleSound(); emitFeatureLog('Antenna Hand 100M', this)">
+                                <div class="w-10 h-5 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 peer-checked:after:bg-blue-400 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-950/60 peer-checked:border peer-checked:border-blue-500/40"></div>
+                            </label>
+                        </div>
+
+                        <!-- Fitur 5 -->
+                        <div class="bg-slate-950/40 border border-blue-500/10 hover:border-blue-500/30 p-4 rounded-2xl flex justify-between items-center transition-all">
+                            <div>
+                                <h3 class="font-semibold text-xs text-slate-200 uppercase font-orbitron">NO RECOIL 100%</h3>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Menghilangkan goyangan senjata.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" onchange="playToggleSound(); emitFeatureLog('No Recoil 100%', this)">
+                                <div class="w-10 h-5 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 peer-checked:after:bg-blue-400 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-950/60 peer-checked:border peer-checked:border-blue-500/40"></div>
+                            </label>
+                        </div>
+
+                        <!-- Fitur 6 -->
+                        <div class="bg-slate-950/40 border border-blue-500/10 hover:border-blue-500/30 p-4 rounded-2xl flex justify-between items-center transition-all">
+                            <div>
+                                <h3 class="font-semibold text-xs text-slate-200 uppercase font-orbitron">RUNNING MEDKIT</h3>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Gunakan pengisi darah sambil berlari.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" onchange="playToggleSound(); emitFeatureLog('Running Medkit', this)">
+                                <div class="w-10 h-5 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 peer-checked:after:bg-blue-400 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-950/60 peer-checked:border peer-checked:border-blue-500/40"></div>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <!-- Slider Pengaturan Simpel -->
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-950/30 border border-blue-500/10 p-4 rounded-2xl">
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-orbitron">AIMBOT FOV ANGLE:</span>
+                                <span class="text-xs font-semibold text-blue-300" id="user-fov-val">120°</span>
+                            </div>
+                            <input type="range" min="10" max="360" value="120" class="w-full h-1 bg-slate-800 rounded appearance-none cursor-pointer accent-blue-500" oninput="adjustUserSliders('fov', this.value)">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-orbitron">SPEED MULTIPLIER:</span>
+                                <span class="text-xs font-semibold text-blue-300" id="user-speed-val">1.5x</span>
+                            </div>
+                            <input type="range" min="10" max="50" value="15" class="w-full h-1 bg-slate-800 rounded appearance-none cursor-pointer accent-blue-500" oninput="adjustUserSliders('speed', (this.value/10).toFixed(1))">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logger Status Bawah -->
+                <div class="mt-6 border-t border-blue-500/10 pt-4 font-mono">
+                    <div id="user-system-log" class="h-20 bg-slate-950/60 rounded-xl p-3 overflow-y-auto text-[10px] text-blue-300 space-y-1 text-left">
+                        <div>[SYSTEM] Menunggu aktivasi fitur...</div>
+                        <div>[SYSTEM] Anti-Cheat Bypass Driver terpasang sukses.</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SUB-PANEL KANAN: STATS & LOGOUT (4 Col) -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                
+                <!-- Status & Logout Card -->
+                <div class="glass-blue rounded-3xl p-6 flex flex-col justify-between items-center text-center shadow-xl">
+                    <h3 class="text-xs font-bold text-blue-400 uppercase tracking-widest font-orbitron mb-4">Informasi Sesi</h3>
+                    
+                    <div class="w-24 h-24 rounded-full border border-blue-500/20 flex items-center justify-center bg-slate-950/40 mb-4 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                        <i class="fa-solid fa-user-shield text-blue-400 text-3xl"></i>
+                    </div>
+
+                    <div class="w-full space-y-2 border-b border-blue-500/10 pb-4 mb-4">
+                        <div class="flex justify-between text-xs font-mono">
+                            <span class="text-slate-400">STATUS:</span>
+                            <span class="text-emerald-400 font-bold">AKTIF</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-mono">
+                            <span class="text-slate-400">LISENSI:</span>
+                            <span class="text-blue-300 font-bold">VIP LIFETIME</span>
+                        </div>
+                    </div>
+
+                    <button onclick="terminateSession()" class="w-full py-3 border border-red-500/40 bg-red-950/10 text-red-400 hover:bg-red-500 hover:text-white rounded-xl text-xs font-bold font-orbitron uppercase transition-all tracking-wider">
+                        KELUAR DARI PANEL
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= STREAMING_CHUNK: Rendering Screen 3 - Owner Command Center (Super Keren & Terpisah) ================= -->
+        <div id="screen-owner-dashboard" class="hidden w-full max-w-6xl my-4 flex flex-col gap-6">
+            
+            <!-- BARIS ATAS: HEADER & STATISTIK REAL-TIME (CYBERNETIC GREEN) -->
+            <div class="w-full glass-emerald rounded-3xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden">
+                <div class="absolute -top-16 -left-16 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <i class="fa-solid fa-crown text-yellow-400 text-lg"></i>
+                        <span class="px-2 py-0.5 text-[9px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded uppercase tracking-widest font-orbitron">SYSTEM OWNER HUB</span>
+                    </div>
+                    <h1 class="font-orbitron text-2xl font-black text-emerald-400 tracking-wider uppercase neon-text-emerald">OWNER CONTROL CENTER</h1>
+                    <p class="text-xs text-slate-400">Selamat datang kembali, Kapten Hoho. Database Firestore termonitor global.</p>
+                </div>
+
+                <!-- Live Network & Database Sync Status Widget -->
+                <div class="flex items-center gap-4 bg-slate-950/60 border border-emerald-500/20 rounded-2xl p-4 w-full md:w-auto font-mono text-xs">
+                    <div class="flex flex-col">
+                        <span class="text-slate-500 text-[9px] uppercase">FIRESTORE CLOUD</span>
+                        <span class="text-emerald-400 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-cloud-arrow-up animate-pulse"></i> SYNCHRONIZED
+                        </span>
+                    </div>
+                    <div class="h-8 w-px bg-emerald-500/20"></div>
+                    <div class="flex flex-col">
+                        <span class="text-slate-500 text-[9px] uppercase">TOTAL ACCOUNT KEYS</span>
+                        <span id="owner-total-keys" class="text-emerald-300 font-bold font-orbitron">Loading...</span>
+                    </div>
+                    <div class="h-8 w-px bg-emerald-500/20"></div>
+                    <div class="flex flex-col">
+                        <button onclick="terminateSession()" class="text-rose-400 hover:text-rose-300 transition-all uppercase text-[10px] font-bold">
+                            <i class="fa-solid fa-power-off"></i> LOGOUT
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BARIS TENGAH: SPLIT LAYOUT (DAFTAR AKUN & CREATOR AKUN) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
+                
+                <!-- TERMINAL 1: PEMBUAT AKUN BARU (5 Col) -->
+                <div class="lg:col-span-5 glass-emerald rounded-3xl p-6 flex flex-col justify-between relative">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl"></div>
+                    
+                    <div>
+                        <div class="flex items-center gap-2 border-b border-emerald-500/10 pb-3 mb-4">
+                            <i class="fa-solid fa-plus text-emerald-400"></i>
+                            <h3 class="font-orbitron font-bold text-sm text-emerald-400 uppercase">Mendaftarkan Node Akses</h3>
+                        </div>
+
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Gunakan panel di bawah untuk menginfusi username dan password baru ke server global. Pengguna baru dapat langsung login melalui instalasi APK di perangkat mereka secara real-time.
+                        </p>
+
+                        <!-- Input form fields -->
+                        <div class="space-y-4 text-left">
+                            <div>
+                                <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-widest mb-1.5 font-orbitron">Username Pengguna Baru:</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-emerald-500/60">
+                                        <i class="fa-solid fa-user-plus"></i>
+                                    </span>
+                                    <input type="text" id="owner-new-username" placeholder="Ketik nama pengguna..." class="w-full pl-10 pr-4 py-3 bg-emerald-950/10 border border-emerald-500/30 text-emerald-100 placeholder-emerald-500/20 text-xs rounded-xl focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-500/30 transition-all font-mono">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-widest mb-1.5 font-orbitron">Password Kunci Baru:</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-emerald-500/60">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </span>
+                                    <input type="text" id="owner-new-password" placeholder="Ketik kunci sandi..." class="w-full pl-10 pr-4 py-3 bg-emerald-950/10 border border-emerald-500/30 text-emerald-100 placeholder-emerald-500/20 text-xs rounded-xl focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-500/30 transition-all font-mono">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="executeCreateAccount()" class="w-full mt-8 py-3.5 bg-gradient-to-r from-emerald-700 to-emerald-500 hover:from-emerald-600 hover:to-emerald-400 text-white font-orbitron font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-[0_0_15px_rgba(16,185,129,0.25)]">
+                            SUNTIK DATA PENGGUNA GLOBAL
+                        </button>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-emerald-500/10 flex justify-between items-center text-[10px] font-mono text-slate-500">
+                        <span>SECURITY: AES-256 SYNCED</span>
+                        <span class="text-emerald-500/60">ONLINE</span>
+                    </div>
+
+                </div>
+
+                <!-- TERMINAL 2: DATABASE GRID EXPLORER (7 Col - Hyper Cool Table) -->
+                <div class="lg:col-span-7 glass-emerald rounded-3xl p-6 flex flex-col justify-between relative">
+                    
+                    <div>
+                        <div class="flex justify-between items-center border-b border-emerald-500/10 pb-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-database text-emerald-400"></i>
+                                <h3 class="font-orbitron font-bold text-sm text-emerald-400 uppercase">Daftar Akun Pengguna Terdaftar</h3>
+                            </div>
+                            <span class="text-[9px] font-mono text-emerald-400/80 bg-emerald-950/40 border border-emerald-500/20 px-2 py-0.5 rounded uppercase tracking-wider">Live Replication</span>
+                        </div>
+
+                        <!-- Table Grid Container -->
+                        <div class="overflow-x-auto w-full max-h-[290px] overflow-y-auto pr-1">
+                            <table class="w-full text-left font-mono text-xs border-collapse">
+                                <thead>
+                                    <tr class="text-slate-500 border-b border-emerald-500/10 text-[9px] uppercase tracking-wider">
+                                        <th class="py-2.5 px-3">Identitas Pengguna</th>
+                                        <th class="py-2.5 px-3">Kunci Pasword</th>
+                                        <th class="py-2.5 px-3 text-right">Opsi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="owner-users-table-body" class="divide-y divide-emerald-500/5 text-slate-300">
+                                    <!-- Dynamic rows loaded here from Firestore -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Test user simulation portal -->
+                    <div class="mt-6 pt-4 border-t border-emerald-500/10 flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass-chart text-emerald-500"></i>
+                            <span>Ingin mencoba integrasi cheat dari sisi pengguna?</span>
+                        </div>
+                        <button onclick="bypassToUserSimulation()" class="px-4 py-2 bg-emerald-950/60 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 transition-all font-orbitron font-bold text-[10px] uppercase tracking-widest rounded-lg">
+                            MASUK SIMULASI CHEAT
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DIAGNOSTIK KONSOL LOGGER OWNER (SUPER KEREN) -->
+            <div class="w-full glass-emerald rounded-3xl p-6 relative">
+                <span class="text-xs font-mono text-emerald-500 block mb-2 font-bold uppercase tracking-widest"><i class="fa-solid fa-circle-nodes mr-2 animate-pulse"></i> LOG DIAGNOSTIK UTAMA SERVER:</span>
+                <div id="owner-diagnostic-console" class="h-28 bg-slate-950 border border-emerald-500/20 rounded-xl p-4 overflow-y-auto font-mono text-[10px] text-emerald-400 space-y-1.5 text-left">
+                    <div>[DATABASE] Sinkronisasi Firestore selesai. Seluruh klaster node beroperasi normal.</div>
+                    <div>[SYS] Sesi enkripsi kunci diaktifkan secara terdesentralisasi.</div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ================= STREAMING_CHUNK: Navigasi Bawah Dock Layout (2 Menu) ================= -->
+    <!-- NAVIGATION DOCK BAR (Floating Bottom Nav inspired by Screenshot_20260606_144329.jpg) -->
+    <div id="app-navigation-dock" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm rounded-3xl p-2 z-50 bottom-nav-dock transition-all duration-300">
+        <div class="flex items-center justify-around">
+            
+            <!-- Tab 1: Menu Panel -->
+            <button id="nav-btn-panel" onclick="switchDockTab('panel')" class="flex flex-col items-center justify-center flex-1 py-3 px-4 rounded-2xl text-slate-400 hover:text-slate-100 transition-all duration-300 gap-1">
+                <i class="fa-solid fa-gamepad text-xl"></i>
+                <span class="text-[9px] font-orbitron font-extrabold tracking-widest uppercase">Menu Panel</span>
+            </button>
+
+            <!-- Tab 2: Menu Owner -->
+            <button id="nav-btn-owner" onclick="switchDockTab('owner')" class="flex flex-col items-center justify-center flex-1 py-3 px-4 rounded-2xl text-slate-400 hover:text-slate-100 transition-all duration-300 gap-1 relative">
+                <i class="fa-solid fa-crown text-xl"></i>
+                <span class="text-[9px] font-orbitron font-extrabold tracking-widest uppercase">Menu Owner</span>
+                <!-- Secure Lock Badge for non-authorized roles -->
+                <span id="nav-lock-badge" class="absolute top-1.5 right-6 w-3.5 h-3.5 rounded-full bg-rose-600 border border-slate-900 flex items-center justify-center text-[7px] text-white hidden">
+                    <i class="fa-solid fa-lock"></i>
+                </span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="w-full z-10 py-3 text-center border-t border-blue-500/10 bg-slate-950/80 backdrop-blur-md text-xs font-mono text-slate-500">
+        © 2026 RISKI VIP COMPLEX. DESIGNED FOR FF VIP INSTANT CLIENT SIMULATION.
+    </footer>
+
+    <!-- ================= STREAMING_CHUNK: Rendering Custom Dialog Box ================= -->
+    <!-- CUSTOM ALERT MODAL COMPONENT (GANTI ALERT BAWAAN BROWSER) -->
+    <div id="custom-alert-box" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm hidden">
+        <div id="alert-modal-card" class="border rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl mx-4 transition-all duration-300">
+            <div id="alert-icon-container" class="w-16 h-16 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                <i id="alert-icon" class="fa-solid fa-circle-info"></i>
+            </div>
+            <h3 id="alert-title" class="font-orbitron font-bold text-lg tracking-wider mb-2 uppercase text-slate-100">SYSTEM NOTIFICATION</h3>
+            <p id="alert-message" class="text-sm text-slate-400 leading-relaxed mb-6">No Description.</p>
+            <button onclick="hideCustomAlert()" id="alert-btn" class="w-full py-2.5 font-bold font-orbitron text-white tracking-widest text-xs rounded-xl uppercase transition-all duration-300">
+                Lanjutkan
+            </button>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION MODAL COMPONENT (GANTI CONFIRM BAWAAN BROWSER) -->
+    <div id="custom-confirm-box" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm hidden">
+        <div id="confirm-modal-card" class="border rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl mx-4 transition-all duration-300">
+            <div id="confirm-icon-container" class="w-16 h-16 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                <i id="confirm-icon" class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="font-orbitron font-bold text-lg tracking-wider mb-2 uppercase text-slate-100">SYSTEM CONFIRMATION</h3>
+            <p id="confirm-message" class="text-sm text-slate-400 leading-relaxed mb-6">No Description.</p>
+            <div class="flex gap-3">
+                <button onclick="cancelCustomConfirm()" class="w-1/2 py-2.5 bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 font-bold font-orbitron tracking-widest text-xs rounded-xl uppercase transition-all">
+                    Batal
+                </button>
+                <button id="confirm-action-btn" class="w-1/2 py-2.5 bg-gradient-to-r text-white font-bold font-orbitron tracking-widest text-xs rounded-xl uppercase transition-all">
+                    Konfirmasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= STREAMING_CHUNK: Integrating Firebase SDK and Business Logic ================= -->
+    <!-- Firestore Cloud & Application Javascript Engine -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Configuration (Standard canvas runtime fallback)
+        const firebaseConfig = typeof __firebase_config !== 'undefined' 
+            ? JSON.parse(__firebase_config) 
+            : {
+                apiKey: "mock-api-key",
+                authDomain: "mock-project.firebaseapp.com",
+                projectId: "mock-project",
+                storageBucket: "mock-project.appspot.com",
+                messagingSenderId: "12345678",
+                appId: "1:12345678:web:12345"
+              };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'riski-panel-ff-r3';
+        
+        // Initializing modules
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // State Global Aplikasi
+        let authenticatedUser = null;
+        let accountsDatabase = {
+            "hoho": "hehe" // Default owner local fallback
+        };
+        let currentScreen = 'login'; // 'login', 'user-dashboard', 'owner-dashboard'
+        let currentUserRole = ''; // 'owner' atau 'user'
+        let currentActiveTab = 'panel'; // 'panel' atau 'owner'
+        let confirmActionCallback = null;
+
+        // Initialize Web Audio Synth API
+        let audioCtx;
+        function playSound(type) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                let osc = audioCtx.createOscillator();
+                let gainNode = audioCtx.createGain();
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+                    gainNode.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(780, audioCtx.currentTime + 0.1);
+                    gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+                } else if (type === 'toggle') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(400, audioCtx.currentTime + 0.08);
+                    gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.12);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(60, audioCtx.currentTime + 0.2);
+                    gainNode.gain.setValueAtTime(0.07, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch (e) {
+                console.log("Audio API blocked or not supported", e);
+            }
+        }
+
+        window.playToggleSound = function() {
+            playSound('toggle');
+        };
+
+        // --- AUTHENTICATION INIT (FOLLOW RULE 3) ---
+        async function authenticateAndConnect() {
+            try {
+                const customToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+                if (customToken) {
+                    const credentials = await signInWithCustomToken(auth, customToken);
+                    authenticatedUser = credentials.user;
+                } else {
+                    const credentials = await signInAnonymously(auth);
+                    authenticatedUser = credentials.user;
+                }
+                console.log("Firestore Session Authorized, UID:", authenticatedUser.uid);
+                
+                // Mulai mendengarkan koleksi Firestore secara real-time
+                listenToCloudDatabase();
+            } catch (error) {
+                console.warn("Database Authentication failed. Operating in secure offline mode.", error);
+            }
+        }
+
+        // --- STREAMING_CHUNK: Listening to database updates ---
+        // REAL-TIME FIRESTORE LISTENER (FOLLOW RULE 1 & 2)
+        function listenToCloudDatabase() {
+            if (!auth.currentUser) return;
+
+            // Koleksi: /artifacts/{appId}/public/data/accounts
+            const accountsCol = collection(db, 'artifacts', appId, 'public', 'data', 'accounts');
+
+            onSnapshot(accountsCol, (snapshot) => {
+                // Reset local cache dengan mempertahankan default hoho
+                accountsDatabase = { "hoho": "hehe" };
+
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    if (data && data.username && data.password) {
+                        accountsDatabase[data.username] = data.password;
+                    }
+                });
+
+                console.log("Database synchronized globally:", accountsDatabase);
+                
+                // Hitung total kunci di database
+                const totalKeys = Object.keys(accountsDatabase).length;
+                const totalKeysDisplay = document.getElementById("owner-total-keys");
+                if (totalKeysDisplay) {
+                    totalKeysDisplay.innerText = totalKeys;
+                }
+
+                // Render tabel jika sedang berada di layar Owner
+                renderOwnerUsersList();
+                pushToOwnerConsole(`[DATABASE] Perubahan terdeteksi. Berhasil menyinkronkan ${totalKeys} node akses.`);
+            }, (error) => {
+                console.error("Firestore snapshot error:", error);
+                pushToOwnerConsole(`[ERROR] Gagal sinkronisasi data: ${error.message}`);
+            });
+        }
+
+        // --- CONTROL ROUTER SCREEN DISPLAY WITH BOTTOM DOCK NAVIGATION ---
+        function changeScreen(targetScreen, username = '') {
+            // Reset screens
+            document.getElementById("screen-login").classList.add("hidden");
+            document.getElementById("screen-user-dashboard").classList.add("hidden");
+            document.getElementById("screen-owner-dashboard").classList.add("hidden");
+            document.getElementById("app-navigation-dock").classList.add("hidden");
+
+            currentScreen = targetScreen;
+
+            if (targetScreen === 'login') {
+                document.getElementById("screen-login").classList.remove("hidden");
+                // Reset styling body
+                document.body.className = "text-slate-200 min-h-screen relative flex flex-col justify-between";
+            } else {
+                // Tampilkan bottom dock navigasi setelah login
+                document.getElementById("app-navigation-dock").classList.remove("hidden");
+                
+                // Atur visibilitas lencana gembok (lock badge) jika bukan owner
+                const lockBadge = document.getElementById("nav-lock-badge");
+                if (currentUserRole === 'owner') {
+                    lockBadge.classList.add("hidden");
+                } else {
+                    lockBadge.classList.remove("hidden");
+                }
+
+                if (targetScreen === 'user-dashboard') {
+                    document.getElementById("screen-user-dashboard").classList.remove("hidden");
+                    document.getElementById("display-user-role").innerText = username;
+                    document.body.className = "text-slate-200 min-h-screen relative flex flex-col justify-between bg-slate-950";
+                    
+                    // Reset log simulasi user
+                    const userLog = document.getElementById("user-system-log");
+                    userLog.innerHTML = `<div>[SYSTEM] Menunggu aktivasi fitur oleh modul lisensi VIP ${username}...</div>`;
+                    userLog.innerHTML += `<div>[SYSTEM] Driver Anti-Ban v2.9 sukses disuntikkan ke proses game.</div>`;
+                    
+                    updateDockVisuals('panel');
+                } else if (targetScreen === 'owner-dashboard') {
+                    document.getElementById("screen-owner-dashboard").classList.remove("hidden");
+                    document.body.className = "text-slate-200 min-h-screen relative flex flex-col justify-between cyber-green-bg";
+                    renderOwnerUsersList();
+                    
+                    // Reset diagnostik logs
+                    const ownerLog = document.getElementById("owner-diagnostic-console");
+                    ownerLog.innerHTML = `<div>[DATABASE] Sinkronisasi Firestore selesai. Seluruh klaster node beroperasi normal.</div>`;
+                    ownerLog.innerHTML += `<div>[SYS] Sesi enkripsi kunci diaktifkan secara terdesentralisasi.</div>`;
+                    
+                    updateDockVisuals('owner');
+                }
+            }
+        }
+
+        // --- SWITCH DOCK TAB (EXCLUSIVE TAB SWITCHING) ---
+        window.switchDockTab = function(targetTab) {
+            playSound('click');
+            if (targetTab === 'panel') {
+                changeScreen('user-dashboard', auth.currentUser ? (currentUserRole === 'owner' ? 'hoho (Owner Test)' : 'Default-User') : 'Guest');
+            } else if (targetTab === 'owner') {
+                if (currentUserRole === 'owner') {
+                    changeScreen('owner-dashboard');
+                } else {
+                    playSound('error');
+                    showCustomAlert("AKSES DIBATASI", "Halaman Owner Command Center hanya dapat dimasuki oleh pemilik otorisasi 'hoho'.", "fa-solid fa-lock text-rose-500 bg-rose-950/40 border-rose-500/20");
+                }
+            }
+        };
+
+        // --- UPDATE VISUAL STYLES OF NAVIGATION DOCK TABS ---
+        function updateDockVisuals(activeTab) {
+            currentActiveTab = activeTab;
+            const btnPanel = document.getElementById("nav-btn-panel");
+            const btnOwner = document.getElementById("nav-btn-owner");
+
+            // Reset classes
+            btnPanel.className = "flex flex-col items-center justify-center flex-1 py-3 px-4 rounded-2xl text-slate-400 hover:text-slate-100 transition-all duration-300 gap-1";
+            btnOwner.className = "flex flex-col items-center justify-center flex-1 py-3 px-4 rounded-2xl text-slate-400 hover:text-slate-100 transition-all duration-300 gap-1 relative";
+
+            if (activeTab === 'panel') {
+                btnPanel.classList.add("nav-btn-active-panel");
+            } else if (activeTab === 'owner') {
+                btnOwner.classList.add("nav-btn-active-owner");
+            }
+        }
+
+        // --- LOGIN GATE ACTION ---
+        window.executeLoginGate = function() {
+            playSound('click');
+            const userVal = document.getElementById("login-username").value.trim();
+            const passVal = document.getElementById("login-password").value.trim();
+
+            if (!userVal || !passVal) {
+                playSound('error');
+                showCustomAlert("MASUKAN KOSONG", "Silakan masukkan username dan password Anda.", "fa-solid fa-triangle-exclamation text-red-500 bg-red-950/40 border-red-500/20");
+                return;
+            }
+
+            // Validasi data
+            if (accountsDatabase[userVal] && accountsDatabase[userVal] === passVal) {
+                playSound('success');
+                if (userVal === "hoho" && passVal === "hehe") {
+                    currentUserRole = 'owner';
+                    changeScreen('owner-dashboard');
+                    showCustomAlert("AKSES OWNER", "Otorisasi pemilik utama disetujui. Membuka Command Center...", "fa-solid fa-crown text-emerald-400 bg-emerald-950/40 border-emerald-500/20");
+                } else {
+                    currentUserRole = 'user';
+                    changeScreen('user-dashboard', userVal);
+                    showCustomAlert("AKSES DITERIMA", `Selamat Datang, ${userVal}! Panel VIP Anda telah siap digunakan.`, "fa-solid fa-circle-check text-blue-400 bg-blue-950/40 border-blue-500/20");
+                }
+            } else {
+                playSound('error');
+                showCustomAlert("AKSES DITOLAK", "Username atau Password salah. Silakan hubungi Owner untuk membuatkan akun.", "fa-solid fa-triangle-exclamation text-red-500 bg-red-950/40 border-red-500/20");
+            }
+        };
+
+        // --- EXECUTE CREATE ACCOUNT (OWNER ONLY) ---
+        window.executeCreateAccount = async function() {
+            playSound('click');
+            const newUsername = document.getElementById("owner-new-username").value.trim();
+            const newPassword = document.getElementById("owner-new-password").value.trim();
+
+            if (!newUsername || !newPassword) {
+                playSound('error');
+                showCustomAlert("GAGAL MENYUNTIK", "Username dan Password baru wajib diisi.", "fa-solid fa-triangle-exclamation text-yellow-500 bg-yellow-950/40 border-yellow-500/20");
+                return;
+            }
+
+            if (accountsDatabase[newUsername]) {
+                playSound('error');
+                showCustomAlert("GAGAL MENYUNTIK", "Nama username tersebut sudah terdaftar secara global.", "fa-solid fa-triangle-exclamation text-yellow-500 bg-yellow-950/40 border-yellow-500/20");
+                return;
+            }
+
+            if (!auth.currentUser) {
+                playSound('error');
+                showCustomAlert("DATABASE ERROR", "Sesi Firestore offline. Tidak dapat mendaftarkan akun.", "fa-solid fa-cloud-slash text-red-500 bg-red-950/40 border-red-500/20");
+                return;
+            }
+
+            try {
+                // Tulis langsung ke Firestore (Strict Path - FOLLOW RULE 1)
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'accounts', newUsername);
+                await setDoc(docRef, {
+                    username: newUsername,
+                    password: newPassword,
+                    createdAt: new Date().toISOString()
+                });
+
+                // Clear input form
+                document.getElementById("owner-new-username").value = "";
+                document.getElementById("owner-new-password").value = "";
+
+                playSound('success');
+                showCustomAlert("SUKSES DISUNTIKKAN", `Node pengguna [${newUsername}] dengan kunci [${newPassword}] telah disebarluaskan ke cloud server!`, "fa-solid fa-circle-check text-emerald-400 bg-emerald-950/40 border-emerald-500/20");
+                pushToOwnerConsole(`[SYS] Berhasil mendaftarkan node pengguna baru: ${newUsername}`);
+            } catch (error) {
+                console.error("Firestore creation failed:", error);
+                playSound('error');
+                showCustomAlert("KESALAHAN DATABASE", `Gagal mengunggah data: ${error.message}`, "fa-solid fa-triangle-exclamation text-red-500 bg-red-950/40 border-red-500/20");
+            }
+        };
+
+        // --- STREAMING_CHUNK: Deleting accounts with custom confirm ---
+        // --- EXECUTE DELETE ACCOUNT (OWNER ONLY) ---
+        window.initiateDeleteAccount = function(username) {
+            playSound('click');
+            if (username === "hoho") {
+                showCustomAlert("AKSES DILINDUNGI", "Akun Owner utama [hoho] tidak diizinkan untuk didegradasi atau dihapus.", "fa-solid fa-shield-halved text-yellow-500 bg-yellow-950/40 border-yellow-500/20");
+                return;
+            }
+
+            showCustomConfirm(
+                "HAPUS PENGGUNA?",
+                `Apakah Anda yakin ingin menghapus lisensi pengguna [${username}] secara permanen dari server global?`,
+                async () => {
+                    try {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'accounts', username);
+                        await deleteDoc(docRef);
+                        
+                        playSound('success');
+                        showCustomAlert("AKSES SELESAI HAPUS", `Pengguna [${username}] telah dibatalkan aksesnya secara global.`, "fa-solid fa-circle-check text-emerald-400 bg-emerald-950/40 border-emerald-500/20");
+                        pushToOwnerConsole(`[SYS] Penghapusan akun berhasil: ${username}`);
+                    } catch (error) {
+                        console.error("Firestore deletion failed:", error);
+                        playSound('error');
+                        showCustomAlert("DATABASE ERROR", `Gagal menghapus data: ${error.message}`, "fa-solid fa-triangle-exclamation text-red-500 bg-red-950/40 border-red-500/20");
+                    }
+                }
+            );
+        };
+
+        // --- RENDER TABLE LIST OF USERS ---
+        function renderOwnerUsersList() {
+            const tableBody = document.getElementById("owner-users-table-body");
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = "";
+
+            Object.keys(accountsDatabase).forEach(user => {
+                const isOwner = user === "hoho";
+                const pass = accountsDatabase[user];
+
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-emerald-500/5 transition-colors border-b border-emerald-500/5 text-[11px]";
+
+                tr.innerHTML = `
+                    <td class="py-3 px-3 font-bold text-slate-200">
+                        <span class="flex items-center gap-1.5">
+                            <i class="${isOwner ? 'fa-solid fa-crown text-yellow-400' : 'fa-solid fa-user-gear text-emerald-400/70'}"></i>
+                            ${user}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-emerald-300 font-mono text-[10px]">${pass}</td>
+                    <td class="py-3 px-3 text-right">
+                        ${isOwner ? '<span class="text-[9px] bg-yellow-500/10 text-yellow-500 border border-yellow-500/30 px-2 py-0.5 rounded font-mono font-bold uppercase tracking-widest">Master</span>' : `
+                            <button onclick="initiateDeleteAccount('${user}')" class="text-rose-400 hover:text-rose-300 p-1.5 hover:bg-rose-500/10 rounded-lg transition-all" title="Hapus Lisensi">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        `}
+                    </td>
+                `;
+
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // --- STREAMING_CHUNK: Simulating logging console and utilities ---
+        // --- DIAGNOSTIC LOG PUSHER ---
+        function pushToOwnerConsole(text) {
+            const consoleBox = document.getElementById("owner-diagnostic-console");
+            if (!consoleBox) return;
+
+            const time = new Date().toLocaleTimeString();
+            consoleBox.innerHTML += `<div>[${time}] ${text}</div>`;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        // --- BYPASS TO USER DASHBOARD SIMULATOR ---
+        window.bypassToUserSimulation = function() {
+            playSound('click');
+            changeScreen('user-dashboard', 'hoho (Owner Test)');
+        };
+
+        // --- USER CHEAT PANEL INTERACTIVES ---
+        window.emitFeatureLog = function(featureName, checkbox) {
+            const logBox = document.getElementById("user-system-log");
+            if (!logBox) return;
+
+            const time = new Date().toLocaleTimeString();
+            if (checkbox.checked) {
+                logBox.innerHTML += `<div>[${time}] MOD SUKSES: Fitur [${featureName}] telah disuntikkan secara aman.</div>`;
+                showCustomAlert("FITUR DIINJEKSI", `Fitur fiktif [${featureName}] telah aktif. Gunakan secukupnya di dalam game!`, "fa-solid fa-gamepad text-blue-400 bg-blue-950/40 border-blue-500/20");
+            } else {
+                logBox.innerHTML += `<div>[${time}] MOD NONAKTIF: Fitur [${featureName}] dicabut kembali.</div>`;
+            }
+            logBox.scrollTop = logBox.scrollHeight;
+        };
+
+        // Adjusting sliders in user dashboard
+        window.adjustUserSliders = function(type, value) {
+            const logBox = document.getElementById("user-system-log");
+            if (!logBox) return;
+
+            const time = new Date().toLocaleTimeString();
+
+            if (type === 'fov') {
+                document.getElementById("user-fov-val").innerText = value + "°";
+                logBox.innerHTML += `<div>[${time}] PARAMS: Sensitivitas FOV Aimbot bergeser ke ${value}°.</div>`;
+            } else {
+                document.getElementById("user-speed-val").innerText = value + "x";
+                logBox.innerHTML += `<div>[${time}] PARAMS: Kecepatan lari dialihkan ke rasio ${value}x.</div>`;
+            }
+            logBox.scrollTop = logBox.scrollHeight;
+        };
+
+        // Terminate / Exit session
+        window.terminateSession = function() {
+            playSound('error');
+            // Hard Reload
+            location.reload();
+        };
+
+        // ==========================================
+        // --- CUSTOM ALERT DIALOG INTERACTIVE SYSTEM ---
+        window.showCustomAlert = function(title, message, visualClass) {
+            document.getElementById("alert-title").innerText = title;
+            document.getElementById("alert-message").innerText = message;
+
+            const iconContainer = document.getElementById("alert-icon-container");
+            const icon = document.getElementById("alert-icon");
+            const btn = document.getElementById("alert-btn");
+            const card = document.getElementById("alert-modal-card");
+
+            // Atur visual berdasarkan layar saat ini
+            if (currentScreen === 'owner-dashboard' || currentActiveTab === 'owner') {
+                card.className = "bg-[#060f17] border border-emerald-500/30 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl mx-4";
+                iconContainer.className = "w-16 h-16 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 bg-emerald-950/40 border border-emerald-500/30 text-emerald-400";
+                btn.className = "w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 font-bold font-orbitron text-slate-950 tracking-widest text-xs rounded-xl uppercase transition-all";
+            } else if (currentScreen === 'user-dashboard' || currentActiveTab === 'panel') {
+                card.className = "bg-[#0b162c]/95 border border-blue-500/30 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl mx-4";
+                iconContainer.className = "w-16 h-16 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 bg-blue-950/40 border border-blue-500/30 text-blue-400";
+                btn.className = "w-full py-2.5 bg-blue-600 hover:bg-blue-500 font-bold font-orbitron text-white tracking-widest text-xs rounded-xl uppercase transition-all";
+            } else { // Login Screen (Red Theme)
+                card.className = "bg-black/95 border border-red-500/30 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl mx-4";
+                iconContainer.className = "w-16 h-16 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 bg-red-950/40 border border-red-500/30 text-red-500";
+                btn.className = "w-full py-2.5 bg-red-600 hover:bg-red-500 font-bold font-orbitron text-white tracking-widest text-xs rounded-xl uppercase transition-all";
+            }
+
+            document.getElementById("custom-alert-box").classList.remove("hidden");
+        };
+
+        window.hideCustomAlert = function() {
+            playSound('click');
+            document.getElementById("custom-alert-box").classList.add("hidden");
+        };
+
+        // --- CUSTOM CONFIRM DIALOG INTERACTIVE SYSTEM ---
+        window.showCustomConfirm = function(title, message, onConfirmCallback) {
+            document.getElementById("confirm-title").innerText = title;
+            document.getElementById("confirm-message").innerText = message;
+            confirmActionCallback = onConfirmCallback;
+
+            const iconContainer = document.getElementById("confirm-icon-container");
+            const actionBtn = document.getElementById("confirm-action-btn");
+            const card = document.getElementById("confirm-modal-card");
+
+            if (currentScreen === 'owner-dashboard' || currentActiveTab === 'owner') {
+                card.className = "bg-[#060f17] border border-emerald-500/30 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl mx-4";
+                iconContainer.className = "w-16 h-16 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 bg-emerald-950/40 border border-emerald-500/30 text-emerald-400";
+                actionBtn.className = "w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 font-bold font-orbitron text-slate-950 tracking-widest text-xs rounded-xl uppercase transition-all";
+            } else {
+                card.className = "bg-[#0b162c]/95 border border-blue-500/30 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl mx-4";
+                iconContainer.className = "w-16 h-16 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 bg-blue-950/40 border border-blue-500/30 text-blue-400";
+                actionBtn.className = "w-1/2 py-2.5 bg-blue-600 hover:bg-blue-500 font-bold font-orbitron text-white tracking-widest text-xs rounded-xl uppercase transition-all";
+            }
+
+            // Set onclick action button
+            actionBtn.onclick = function() {
+                playSound('success');
+                if (confirmActionCallback) confirmActionCallback();
+                document.getElementById("custom-confirm-box").classList.add("hidden");
+            };
+
+            document.getElementById("custom-confirm-box").classList.remove("hidden");
+        };
+
+        window.cancelCustomConfirm = function() {
+            playSound('click');
+            document.getElementById("custom-confirm-box").classList.add("hidden");
+            confirmActionCallback = null;
+        };
+
+        // --- ON INITIAL LOAD RUN AUTH ---
+        window.onload = function() {
+            authenticateAndConnect();
+        };
+    </script>
+</body>
+</html>
